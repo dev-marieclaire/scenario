@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dvmylo7dt12la"]
+
+[ext_resource type="PackedScene" uid="uid://ci25ou3efu8qh" path="res://Resources/Objects/main_character.tscn" id="1_acr0x"]
+[ext_resource type="PackedScene" uid="uid://reln15i57kme" path="res://Resources/Scenes/dungeon.tscn" id="2_wx6lv"]
+
+[sub_resource type="Environment" id="Environment_wx6lv"]
+
+[node name="Node3D" type="Node3D" unique_id=140061154]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=585853194]
+environment = SubResource("Environment_wx6lv")
+
+[node name="Player" parent="WorldEnvironment" unique_id=1127779734 instance=ExtResource("1_acr0x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.514244, -17.214155, 24.189083)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=931947102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.31774, 1.5301819, -76.58035)
+
+[node name="AreaLight3D" type="AreaLight3D" parent="WorldEnvironment" unique_id=90848217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.001892, 1.1330566, -30.06482)
+
+[node name="_Dungeon" parent="WorldEnvironment" unique_id=100858189 instance=ExtResource("2_wx6lv")]

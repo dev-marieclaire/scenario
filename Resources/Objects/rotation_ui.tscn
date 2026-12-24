@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d24afdbvw26pk"]
+
+[ext_resource type="Script" uid="uid://dp118m8enc8la" path="res://scripts/rotation_ui.gd" id="1_iy4hr"]
+[ext_resource type="Shader" uid="uid://dck2nw6tpb1lb" path="res://Resources/Shaders/preview_cube.gdshader" id="2_vj6i5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2q423"]
+render_priority = 0
+shader = ExtResource("2_vj6i5")
+
+[sub_resource type="BoxMesh" id="BoxMesh_nou44"]
+size = Vector3(2, 2, 2)
+
+[node name="RotationUI" type="CanvasLayer" unique_id=1431360897]
+script = ExtResource("1_iy4hr")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=119769068]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterContainer" unique_id=514177760]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="CenterContainer/SubViewportContainer" unique_id=1502395449]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(80, 80)
+render_target_update_mode = 4
+
+[node name="PreviewCamera" type="Camera3D" parent="CenterContainer/SubViewportContainer/SubViewport" unique_id=1466579779]
+transform = Transform3D(0.70710677, -0.40860704, 0.5770964, 0, 0.8161376, 0.5778576, -0.70710677, -0.40860704, 0.5770964, 3, 3, 3)
+projection = 1
+current = true
+size = 4.0
+
+[node name="PreviewCube" type="MeshInstance3D" parent="CenterContainer/SubViewportContainer/SubViewport" unique_id=1647101112]
+rotation_edit_mode = 1
+material_override = SubResource("ShaderMaterial_2q423")
+mesh = SubResource("BoxMesh_nou44")
