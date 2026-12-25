@@ -19,7 +19,7 @@ const STOP_THRESHOLD := 0.5
 
 @onready var rotation_ui: CanvasLayer = $RotationUI
 @onready var camera: Camera3D = $Camera3D
-@onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
+@onready var sprite: AnimatedSprite3D = $Sprites
 
 func _ready() -> void:
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -29,7 +29,7 @@ func apply_rotation(steps: int) -> void:
 	# Right-multiply => rotation is in LOCAL space of the body.
 	quaternion = PhysicsGlobals.get_normalized_rotation(steps)
 
-func _apply_deceleration(delta: float, moving: bool) -> void:
+func _apply_deceleration(delta: float) -> void:
 	var horiz := Vector3(velocity.x, 0.0, velocity.z)
 	if horiz.length() < STOP_THRESHOLD:
 		velocity.x = 0.0
@@ -69,7 +69,7 @@ func _physics_process(delta: float) -> void:
 			sprite.flip_h = false
 			#sprite.play("walking")
 	else:
-		_apply_deceleration(delta, moving)
+		_apply_deceleration(delta)
 		sprite.play("idle")
 	
 	if Input.is_action_just_released("toggle_rotation_mode"):

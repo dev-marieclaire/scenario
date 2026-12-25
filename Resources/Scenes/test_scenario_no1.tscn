@@ -1,9 +1,13 @@
-[gd_scene format=3 uid="uid://dvmylo7dt12la"]
+[gd_scene format=3 uid="uid://cwnju5eko2mcq"]
 
 [ext_resource type="PackedScene" uid="uid://ci25ou3efu8qh" path="res://Resources/Objects/main_character.tscn" id="1_acr0x"]
-[ext_resource type="PackedScene" uid="uid://reln15i57kme" path="res://Resources/Scenes/dungeon.tscn" id="2_wx6lv"]
+[ext_resource type="PackedScene" uid="uid://cm5xaoryeajbo" path="res://Resources/Objects/Environment/test_level_1.tscn" id="1_wx6lv"]
 
 [sub_resource type="Environment" id="Environment_wx6lv"]
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+fog_height_density = 0.4
 
 [node name="Node3D" type="Node3D" unique_id=140061154]
 
@@ -11,12 +15,7 @@
 environment = SubResource("Environment_wx6lv")
 
 [node name="Player" parent="WorldEnvironment" unique_id=1127779734 instance=ExtResource("1_acr0x")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.514244, -17.214155, 24.189083)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.514244, 4.785843, 4.189083)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=931947102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.31774, 1.5301819, -76.58035)
-
-[node name="AreaLight3D" type="AreaLight3D" parent="WorldEnvironment" unique_id=90848217]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.001892, 1.1330566, -30.06482)
-
-[node name="_Dungeon" parent="WorldEnvironment" unique_id=100858189 instance=ExtResource("2_wx6lv")]
+[node name="Test Level 1" parent="WorldEnvironment" unique_id=851621330 instance=ExtResource("1_wx6lv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)

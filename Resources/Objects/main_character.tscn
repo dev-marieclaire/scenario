@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://ci25ou3efu8qh"]
 
 [ext_resource type="Script" uid="uid://0yyx6qo8l4p8" path="res://scripts/character.gd" id="1_dmq7t"]
-[ext_resource type="Texture2D" uid="uid://bbb6ka7te6d5h" path="res://Resources/Assets/character.png" id="2_7xic7"]
+[ext_resource type="Texture2D" uid="uid://dygt804qeg5wq" path="res://Resources/Assets/character.png" id="2_7xic7"]
 [ext_resource type="PackedScene" uid="uid://d24afdbvw26pk" path="res://Resources/Objects/rotation_ui.tscn" id="4_7yby0"]
+
+[sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_7xic7"]
+length = 0.001
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7xic7"]
+size = Vector3(1, 0.24621582, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwbx6"]
 atlas = ExtResource("2_7xic7")
@@ -19,16 +25,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2q423"]
-size = Vector3(0.8, 0.6, 1)
-
 [sub_resource type="Animation" id="Animation_qthh5"]
 length = 0.001
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/path = NodePath("Sprites:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -40,7 +43,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/path = NodePath("Sprites:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -57,7 +60,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/path = NodePath("Sprites:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -69,7 +72,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/path = NodePath("Sprites:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -85,7 +88,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite3D:animation")
+tracks/0/path = NodePath("Sprites:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -97,7 +100,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite3D:frame")
+tracks/1/path = NodePath("Sprites:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -117,25 +120,29 @@ _data = {
 [node name="Player" type="CharacterBody3D" unique_id=1127779734]
 script = ExtResource("1_dmq7t")
 
-[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1426706922]
-transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 0, 0, 0)
-pixel_size = 0.078125
+[node name="FloorSeparation" type="CollisionShape3D" parent="." unique_id=262043832]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0, 0, 0)
+shape = SubResource("SeparationRayShape3D_7xic7")
+
+[node name="MapCollider" type="CollisionShape3D" parent="." unique_id=181515343]
+shape = SubResource("BoxShape3D_7xic7")
+
+[node name="Sprites" type="AnimatedSprite3D" parent="." unique_id=1426706922]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+pixel_size = 0.0625
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_7t1b7")
 animation = &"idle"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=262043832]
-transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0.19141409, 0.49999997, 0.95219284)
-shape = SubResource("BoxShape3D_2q423")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1684253799]
+[node name="Animations" type="AnimationPlayer" parent="." unique_id=1684253799]
 libraries/ = SubResource("AnimationLibrary_k7f46")
 
 [node name="RotationUI" parent="." unique_id=1431360897 instance=ExtResource("4_7yby0")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=189316862]
-transform = Transform3D(0.2777778, 0, 0, 0, -1.2142053e-08, 0.2777778, 0, -0.2777778, -1.2142053e-08, 0, 20, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
 current = true
-fov = 50.0
+fov = 64.0
 size = 12.5
-near = 18.0
+near = 5.0
+far = 200.0

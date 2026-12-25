@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dl3w3jkfomwbw"
-path="res://.godot/imported/_Dungeon.glb-1156b84c0433ffd30607c2894a58df6d.scn"
+uid="uid://yvly887hdedt"
+path="res://.godot/imported/Test Level 1.glb-74b30cadcc3270596888e8da6c62016d.scn"
 
 [deps]
 
-source_file="res://Resources/Objects/Environment/_Dungeon.glb"
-dest_files=["res://.godot/imported/_Dungeon.glb-1156b84c0433ffd30607c2894a58df6d.scn"]
+source_file="res://Resources/Assets/Environment/Test Level 1.glb"
+dest_files=["res://.godot/imported/Test Level 1.glb-74b30cadcc3270596888e8da6c62016d.scn"]
 
 [params]
 
