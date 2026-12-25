@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cou3kx0ouyaks"]
+
+[ext_resource type="PackedScene" uid="uid://ci25ou3efu8qh" path="res://Resources/Objects/main_character.tscn" id="1_5mof5"]
+[ext_resource type="PackedScene" uid="uid://cpvwhv7j57tgg" path="res://Resources/Objects/Environment/test_level_2.tscn" id="2_5mof5"]
+
+[sub_resource type="Environment" id="Environment_b03q3"]
+
+[node name="TestScenarioNo2" type="Node3D" unique_id=550572549]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1206782909]
+environment = SubResource("Environment_b03q3")
+
+[node name="Player" parent="WorldEnvironment" unique_id=1127779734 instance=ExtResource("1_5mof5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 40, 45)
+
+[node name="Test Level 2" parent="WorldEnvironment" unique_id=1004837507 instance=ExtResource("2_5mof5")]

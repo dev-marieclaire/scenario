@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ci25ou3efu8qh"]
 
-[ext_resource type="Script" uid="uid://0yyx6qo8l4p8" path="res://scripts/character.gd" id="1_dmq7t"]
+[ext_resource type="Script" uid="uid://0yyx6qo8l4p8" path="res://scripts/Objects/character.gd" id="1_dmq7t"]
 [ext_resource type="Texture2D" uid="uid://dygt804qeg5wq" path="res://Resources/Assets/character.png" id="2_7xic7"]
 [ext_resource type="PackedScene" uid="uid://d24afdbvw26pk" path="res://Resources/Objects/rotation_ui.tscn" id="4_7yby0"]
 
@@ -8,7 +8,7 @@
 length = 0.001
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7xic7"]
-size = Vector3(1, 0.24621582, 1)
+size = Vector3(0.43823242, 0.24621582, 0.75341797)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uwbx6"]
 atlas = ExtResource("2_7xic7")
@@ -125,6 +125,7 @@ transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0,
 shape = SubResource("SeparationRayShape3D_7xic7")
 
 [node name="MapCollider" type="CollisionShape3D" parent="." unique_id=181515343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032592773, 0, 0.123291016)
 shape = SubResource("BoxShape3D_7xic7")
 
 [node name="Sprites" type="AnimatedSprite3D" parent="." unique_id=1426706922]

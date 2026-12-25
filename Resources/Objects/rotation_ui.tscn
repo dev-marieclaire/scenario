@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d24afdbvw26pk"]
 
-[ext_resource type="Script" uid="uid://dp118m8enc8la" path="res://scripts/rotation_ui.gd" id="1_iy4hr"]
+[ext_resource type="Script" uid="uid://dp118m8enc8la" path="res://scripts/UI/rotation_ui.gd" id="1_iy4hr"]
 [ext_resource type="Shader" uid="uid://dck2nw6tpb1lb" path="res://Resources/Shaders/preview_cube.gdshader" id="2_vj6i5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2q423"]
