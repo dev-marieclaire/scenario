@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://cou3kx0ouyaks"]
 
+[ext_resource type="PackedScene" uid="uid://dt708fa612lhg" path="res://Resources/UI/level_selector.tscn" id="1_0y1us"]
 [ext_resource type="PackedScene" uid="uid://ci25ou3efu8qh" path="res://Resources/Objects/main_character.tscn" id="1_5mof5"]
 [ext_resource type="PackedScene" uid="uid://cpvwhv7j57tgg" path="res://Resources/Objects/Environment/test_level_2.tscn" id="2_5mof5"]
 
 [sub_resource type="Environment" id="Environment_b03q3"]
+fog_enabled = true
+fog_light_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+fog_light_energy = 1.92
+fog_height = 8.27
+fog_height_density = 0.1561
 
 [node name="TestScenarioNo2" type="Node3D" unique_id=550572549]
+
+[node name="LevelSelector" parent="." unique_id=427240080 instance=ExtResource("1_0y1us")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1206782909]
 environment = SubResource("Environment_b03q3")
@@ -14,3 +22,15 @@ environment = SubResource("Environment_b03q3")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 40, 45)
 
 [node name="Test Level 2" parent="WorldEnvironment" unique_id=1004837507 instance=ExtResource("2_5mof5")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=992784811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 10, 75)
+light_energy = 8.496
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 16.65
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=517603120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59, 39, -42)
+light_energy = 8.496
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 16.65

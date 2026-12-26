@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://0yyx6qo8l4p8" path="res://scripts/Objects/character.gd" id="1_dmq7t"]
 [ext_resource type="Texture2D" uid="uid://dygt804qeg5wq" path="res://Resources/Assets/character.png" id="2_7xic7"]
-[ext_resource type="PackedScene" uid="uid://d24afdbvw26pk" path="res://Resources/Objects/rotation_ui.tscn" id="4_7yby0"]
+[ext_resource type="PackedScene" uid="uid://d24afdbvw26pk" path="res://Resources/UI/rotation_ui.tscn" id="4_7yby0"]
 
 [sub_resource type="SeparationRayShape3D" id="SeparationRayShape3D_7xic7"]
 length = 0.001

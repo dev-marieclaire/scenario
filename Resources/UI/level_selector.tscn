@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dt708fa612lhg"]
+
+[ext_resource type="Script" uid="uid://vf2japhj3f7b" path="res://scripts/UI/LevelSelector.gd" id="1_yljew"]
+[ext_resource type="Texture2D" uid="uid://mg8322qlbgco" path="res://Resources/Assets/UI/back.png" id="2_a0yxt"]
+[ext_resource type="FontFile" uid="uid://dvw65aemejstl" path="res://Resources/Assets/UI/Amethysta-Regular.ttf" id="2_n0fij"]
+[ext_resource type="Texture2D" uid="uid://dp4fvd77dka4d" path="res://Resources/Assets/UI/forward.png" id="3_n0fij"]
+
+[node name="LevelSelector" type="Control" unique_id=427240080]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yljew")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1895062114]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=631277681]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95686275, 0.95686275, 0.95686275, 1)
+theme_override_fonts/font = ExtResource("2_n0fij")
+theme_override_font_sizes/font_size = 12
+text = "Level: "
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=253988483]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Previous" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=427940982]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+icon = ExtResource("2_a0yxt")
+flat = true
+
+[node name="Following" type="Button" parent="VBoxContainer/ButtonContainer" unique_id=1248961174]
+layout_mode = 2
+icon = ExtResource("3_n0fij")
+flat = true
+
+[connection signal="pressed" from="VBoxContainer/ButtonContainer/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="VBoxContainer/ButtonContainer/Following" to="." method="_on_following_pressed"]

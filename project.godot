@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 [autoload]
 
 PhysicsGlobals="*uid://b4sxiun70kfos"
+LevelGlobals="*uid://boy1aagccsesv"
 
 [display]
 

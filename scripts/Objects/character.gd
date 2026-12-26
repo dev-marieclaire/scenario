@@ -24,7 +24,7 @@ const STOP_THRESHOLD := 0.5
 @onready var world: WorldEnvironment = get_parent()
 
 func _ready() -> void:
-	print("PLAYER mask: ", collision_mask, " layer: ", collision_layer)
+	#print("PLAYER mask: ", collision_mask, " layer: ", collision_layer)
 	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.play("idle")
 	

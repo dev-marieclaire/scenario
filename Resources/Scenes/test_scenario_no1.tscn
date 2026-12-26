@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cwnju5eko2mcq"]
 
 [ext_resource type="PackedScene" uid="uid://ci25ou3efu8qh" path="res://Resources/Objects/main_character.tscn" id="1_acr0x"]
+[ext_resource type="PackedScene" uid="uid://dt708fa612lhg" path="res://Resources/UI/level_selector.tscn" id="1_db6js"]
 [ext_resource type="PackedScene" uid="uid://dkks2ngbl6eyo" path="res://Resources/Objects/Environment/test_level_1.tscn" id="1_wx6lv"]
 
 [sub_resource type="Environment" id="Environment_wx6lv"]
@@ -11,6 +12,8 @@ fog_density = 1.0
 fog_height_density = 0.4
 
 [node name="Node3D" type="Node3D" unique_id=140061154]
+
+[node name="LevelSelector" parent="." unique_id=427240080 instance=ExtResource("1_db6js")]
 
 [node name="World" type="WorldEnvironment" parent="." unique_id=585853194]
 environment = SubResource("Environment_wx6lv")
